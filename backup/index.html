@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль преподавателя</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Auth Container -->
+    <div id="authContainer" class="auth-container hidden">
+        <div class="auth-modal">
+            <h1>Первый вход</h1>
+            <p id="authMessage" class="auth-message"></p>
+
+            <div id="registerForm" class="form-group">
+                <label for="registerPassword">Введите пароль для входа:</label>
+                <input type="password" id="registerPassword" placeholder="Ваш пароль" required>
+                <small class="hint">Запомните этот пароль</small>
+                <button onclick="register()" class="btn btn-primary">Создать аккаунт</button>
+            </div>
+
+            <div id="loginForm" class="form-group hidden">
+                <label for="loginPassword">Пароль:</label>
+                <input type="password" id="loginPassword" placeholder="Введите пароль" required>
+                <button onclick="login()" class="btn btn-primary">Войти</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="appContainer" class="hidden">
+        <div class="container">
+            <!-- Header with Logout -->
+            <div class="header-toolbar">
+                <button id="editToggle" class="btn btn-secondary">Редактировать</button>
+                <button id="logoutBtn" class="btn btn-logout">Выход</button>
+            </div>
+
+            <!-- Profile Header -->
+            <div class="profile-header">
+                <div class="profile-card">
+                    <div class="profile-top">
+                        <div class="profile-photo-container">
+                            <div id="profilePhotoDisplay" class="profile-photo"></div>
+                            <input type="file" id="photoInput" class="hidden" accept="image/*">
+                            <button id="photoEditBtn" class="photo-edit-btn hidden" onclick="document.getElementById('photoInput').click()">Изменить</button>
+                        </div>
+                        <div class="profile-info">
+                            <div class="editable-field">
+                                <h1 id="displayName">Francisco Daniel Neri Estrada</h1>
+                                <input type="text" id="editName" class="edit-input hidden" value="Francisco Daniel Neri Estrada">
+                            </div>
+                            <div class="editable-field">
+                                <div class="profile-status" id="displayStatus">Был в сети сегодня в 00:17</div>
+                                <input type="text" id="editStatus" class="edit-input hidden" value="Был в сети сегодня в 00:17">
+                            </div>
+                            <div class="profile-rating">
+                                <span class="stars">★</span>
+                                <span id="displayRating">4,89</span>
+                                <span class="reviews-link" id="reviewCount">72 отзыва</span>
+                            </div>
+                            <div class="verification">
+                                <span class="verification-icon">✓</span>
+                                <span>Паспорт проверен</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="cta-button">Связаться</button>
+                </div>
+
+                <div class="quick-info">
+                    <div class="quick-info-item">
+                        <div class="quick-info-label">Регион</div>
+                        <div class="editable-field">
+                            <div class="quick-info-value" id="displayRegion">Челябинск</div>
+                            <input type="text" id="editRegion" class="edit-input hidden" value="Челябинск">
+                        </div>
+                    </div>
+                    <div class="quick-info-item">
+                        <div class="quick-info-label">Формат</div>
+                        <div class="editable-field">
+                            <div class="quick-info-value" id="displayFormat">Дистанционно</div>
+                            <input type="text" id="editFormat" class="edit-input hidden" value="Дистанционно">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="content-main">
+                <!-- Left Column -->
+                <div>
+                    <!-- About Section -->
+                    <section class="section">
+                        <h2 class="section-title">О себе</h2>
+                        <div class="editable-field">
+                            <div class="about-text" id="displayAbout">
+                                <p>Hola! Я очень гибкий преподаватель; мы всегда можем договориться о времени уроков. Я преподаю интересно, весело и познавательно. Я люблю свою профессию.</p>
+                                <p>У меня более 9 лет опыта, я обучаю маленьких детей и взрослых, все цели достижимы — работать, путешествовать, жить в иностранной стране, я бы хотел быть вашим учителем и вместе учить испанский, кстати — принимаю оплата usdt крипто — ....</p>
+                                <p>Я живу в России уже более 11 лет, понимаю русский язык, что облегчает мне обучение иностранца испанскому, а не только испанским книгам. Для каждого ученика я готовлю специальный урок в соответствии с потребностями ученика.</p>
+                            </div>
+                            <textarea id="editAbout" class="edit-textarea hidden"></textarea>
+                        </div>
+                    </section>
+
+                    <!-- Education Section -->
+                    <section class="section">
+                        <h2 class="section-title">Образование</h2>
+                        <div id="educationItems" class="section-list"></div>
+                        <button id="addEducationBtn" class="btn btn-small hidden">+ Добавить образование</button>
+                    </section>
+
+                    <!-- Experience Section -->
+                    <section class="section">
+                        <h2 class="section-title">Опыт</h2>
+                        <div id="experienceItems" class="section-list"></div>
+                        <button id="addExperienceBtn" class="btn btn-small hidden">+ Добавить опыт</button>
+                    </section>
+
+                    <!-- Achievements Section -->
+                    <section class="section">
+                        <h2 class="section-title">Достижения</h2>
+                        <div id="achievementItems" class="section-list"></div>
+                        <button id="addAchievementBtn" class="btn btn-small hidden">+ Добавить достижение</button>
+                    </section>
+                </div>
+
+                <!-- Right Column -->
+                <div>
+                    <!-- Services Section -->
+                    <section class="section">
+                        <h2 class="section-title">Услуги и цены</h2>
+                        <table class="services-table" id="servicesTable">
+                            <tbody></tbody>
+                        </table>
+                        <button id="addServiceBtn" class="btn btn-small hidden">+ Добавить услугу</button>
+                    </section>
+
+                    <!-- Reviews Section -->
+                    <section class="section">
+                        <div class="reviews-header">
+                            <h2 class="reviews-title" id="reviewsTitle">Отзывы 72</h2>
+                        </div>
+                        <div id="reviewsContainer" class="reviews-container"></div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- Edit/Save Footer -->
+            <div id="editFooter" class="edit-footer hidden">
+                <button onclick="saveChanges()" class="btn btn-primary">Сохранить</button>
+                <button onclick="cancelEdit()" class="btn btn-secondary">Отмена</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
